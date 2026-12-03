@@ -26,7 +26,7 @@
             </div>
         </div>
 
-        @if ($errors->any() && !($errors->has('login') || $errors->has('password')))
+        @if ($errors->any() && !($errors->has('login') || $errors->has('password') || $errors->has('cf-turnstile-response')))
             <div class="super-login-alert">
                 {{ $errors->first() }}
             </div>
@@ -68,6 +68,8 @@
                     <p class="super-login-field-error" id="super-password-error">{{ $message }}</p>
                 @enderror
             </div>
+            <x-turnstile error-class="super-login-field-error" />
+
             <button type="submit" class="super-login-submit" data-super-login-submit data-loading-label="Memproses...">
                 <span class="super-login-submit-label" data-super-login-submit-label>Masuk</span>
                 <span class="super-login-submit-spinner" aria-hidden="true"></span>

@@ -20,7 +20,9 @@ Route::prefix(ManagerPortal::urlPrefix())->name(ManagerPortal::routePrefix().'.'
 
     Route::middleware(ManagerPortal::guestMiddleware())->group(function () {
         Route::get('register', [AdminRegisteredUserController::class, 'create'])->name('register');
-        Route::post('register', [AdminRegisteredUserController::class, 'store'])->name('register.store');
+        Route::post('register', [AdminRegisteredUserController::class, 'store'])
+            ->middleware('throttle:5,1')
+            ->name('register.store');
 
         Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
         Route::post('login', [LoginController::class, 'login'])
