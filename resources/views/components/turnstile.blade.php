@@ -13,7 +13,7 @@
 
     <div class="field-group turnstile-field" style="margin: 0.75rem 0;">
         @if ($turnstile->siteKey() !== '')
-            <div class="cf-turnstile" data-sitekey="{{ $turnstile->siteKey() }}" data-theme="{{ $theme }}" data-language="id"></div>
+            <div class="cf-turnstile" data-sitekey="{{ $turnstile->siteKey() }}" data-theme="{{ $theme }}" data-language="id" data-size="flexible"></div>
         @else
             <p class="{{ $errorClass }}">Konfigurasi CAPTCHA (TURNSTILE_SITE_KEY) belum diisi.</p>
         @endif

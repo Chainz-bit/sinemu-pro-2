@@ -297,7 +297,7 @@ export function initMap() {
         return getDistanceText(location);
     }
 
-    function focusOnLocation(location, zoom) {
+    function focusOnLocation(location, zoom, shouldOpenPopup = true) {
         if (!hasValidCoordinates(location)) {
             return;
         }
@@ -308,7 +308,7 @@ export function initMap() {
         });
 
         const marker = markerById.get(location.id);
-        if (marker) {
+        if (marker && shouldOpenPopup) {
             marker.openPopup();
         }
     }
@@ -506,7 +506,7 @@ export function initMap() {
 
         const locationWithCoords = getSelectedLocation();
         if (hasValidCoordinates(locationWithCoords)) {
-            focusOnLocation(locationWithCoords, 12);
+            focusOnLocation(locationWithCoords, 12, window.innerWidth >= 768);
         }
     }
 
