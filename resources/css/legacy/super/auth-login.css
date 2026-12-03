@@ -414,7 +414,20 @@ body.super-login-fixed {
 }
 
 @media (max-width: 580px) {
+    .super-login-fixed,
+    .super-login-fixed body,
+    body.super-login-fixed {
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
     .super-login-shell {
+        height: auto;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
         padding: 14px;
     }
 

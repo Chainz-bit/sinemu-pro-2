@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Super\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Rules\ValidTurnstile;
 use App\Services\Support\DatabaseHealthService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,7 +35,8 @@ class LoginController extends Controller
         $validated = $request->validate([
             'login' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
-        ]);
+            ...ValidTurnstile::rules($request->ip()),
+        ], ValidTurnstile::messages());
 
         if (! $this->isDatabaseResponsive()) {
             return back()

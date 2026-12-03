@@ -41,7 +41,29 @@ return [
 
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY'),
-        'model' => env('GEMINI_MODEL', 'gemini-2.0-flash'),
+        'model'   => env('GEMINI_MODEL', 'gemini-2.0-flash'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 15),
+    ],
+
+    'groq' => [
+        'api_key' => env('GROQ_API_KEY'),
+        'model'   => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+        'timeout' => (int) env('GROQ_TIMEOUT', 15),
+    ],
+
+    'chatbot' => [
+        'provider' => env('CHATBOT_PROVIDER', 'groq'),
+    ],
+
+    'ai_matching' => [
+        'provider' => env('AI_MATCHING_PROVIDER', 'gemini'),
+    ],
+
+    'turnstile' => [
+        'enabled' => filter_var(env('TURNSTILE_ENABLED', false), FILTER_VALIDATE_BOOL),
+        'site_key' => env('TURNSTILE_SITE_KEY', ''),
+        'secret_key' => env('TURNSTILE_SECRET_KEY', ''),
+        'timeout' => (int) env('TURNSTILE_TIMEOUT', 10),
     ],
 
 ];

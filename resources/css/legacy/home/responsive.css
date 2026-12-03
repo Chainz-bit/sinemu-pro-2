@@ -12,9 +12,9 @@
     }
 
     .hero-modern-section {
-        min-height: 100vh;
-        padding-top: 4.35rem;
-        padding-bottom: 0.7rem;
+        min-height: auto;
+        padding-top: 5.25rem;
+        padding-bottom: 1.75rem;
         border-radius: 0;
     }
 
@@ -138,23 +138,46 @@
 
 @media (max-width: 575.98px) {
     .hero-modern-section {
-        min-height: 100vh;
+        min-height: auto;
         gap: 0.65rem;
-        padding-top: 4.15rem;
-        padding-bottom: 0.35rem;
+        padding-top: 4.85rem;
+        padding-bottom: 1.25rem;
     }
 
     .item-block-head {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
     }
 
     .item-block-title {
-        font-size: 1.35rem;
+        font-size: clamp(1.2rem, 5vw, 1.45rem);
     }
 
     .carousel-item {
-        flex: 0 0 86%;
+        flex: 0 0 min(296px, 84%);
+        max-width: 84%;
+    }
+
+    .claim-outcome-note {
+        border-radius: 16px;
+        padding: 0.72rem 0.9rem;
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    .claim-item {
+        padding: 0.85rem 0.9rem;
+        gap: 0.75rem;
+        border-radius: 14px;
+    }
+
+    .step-number {
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+        font-size: 0.9rem;
     }
 
     .item-media {

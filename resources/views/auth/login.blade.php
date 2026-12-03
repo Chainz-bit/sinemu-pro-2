@@ -85,6 +85,8 @@
                         <span>Ingat saya</span>
                     </label>
 
+                    <x-turnstile />
+
                     <button class="btn-submit" type="submit" data-login-submit data-loading-label="Memproses...">Masuk</button>
 
                     @if (Route::has('auth.google.redirect'))

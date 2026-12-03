@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Rules\ValidTurnstile;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdminLoginRequest extends FormRequest
@@ -20,6 +21,7 @@ class AdminLoginRequest extends FormRequest
             'login' => ['required', 'string'],
             'password' => ['required', 'string'],
             'remember' => ['nullable', 'boolean'],
+            ...ValidTurnstile::rules($this->ip()),
         ];
     }
 
@@ -33,6 +35,7 @@ class AdminLoginRequest extends FormRequest
             'login.string' => 'Email atau username harus berupa teks.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.string' => 'Kata sandi harus berupa teks.',
+            ...ValidTurnstile::messages(),
         ];
     }
 
