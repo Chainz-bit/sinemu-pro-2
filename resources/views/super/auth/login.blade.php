@@ -68,7 +68,7 @@
                     <p class="super-login-field-error" id="super-password-error">{{ $message }}</p>
                 @enderror
             </div>
-            <x-turnstile error-class="super-login-field-error" />
+            <x-turnstile theme="dark" error-class="super-login-field-error" />
 
             <button type="submit" class="super-login-submit" data-super-login-submit data-loading-label="Memproses...">
                 <span class="super-login-submit-label" data-super-login-submit-label>Masuk</span>

@@ -526,7 +526,7 @@
                             <a class="lokasi-action-btn lokasi-action-support mt-2"
                                 href="https://wa.me/6285174386642?text=Halo%20Sinemu%20Support%20Indramayu%2C%20saya%20butuh%20bantuan%20proses%20klaim."
                                 target="_blank" rel="noopener noreferrer">
-                                <i class="fa-brands fa-whatsapp me-2"></i>Hubungi Support Center (0851-7438-6642)
+                                <i class="fa-brands fa-whatsapp me-2"></i><span>Hubungi Support Center <span class="text-nowrap">(0851-7438-6642)</span></span>
                             </a>
                         </div>
                     </aside>
