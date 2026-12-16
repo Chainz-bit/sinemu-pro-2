@@ -8,6 +8,8 @@ mkdir -p /var/www/html/storage/app/public/barang-temuan
 mkdir -p /var/www/html/storage/app/public/profil-admin
 mkdir -p /var/www/html/storage/app/public/profil-super
 mkdir -p /var/www/html/storage/app/public/profil-user
+mkdir -p /var/www/html/storage/app/public/bukti-serah-terima
+mkdir -p /var/www/html/storage/app/private/verifikasi-klaim
 mkdir -p /var/www/html/storage/framework/cache/data
 mkdir -p /var/www/html/storage/framework/sessions
 mkdir -p /var/www/html/storage/framework/views

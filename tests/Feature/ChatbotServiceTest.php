@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Services\ChatbotService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ChatbotServiceTest extends TestCase
@@ -30,7 +32,7 @@ class ChatbotServiceTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function groq_sukses_mengembalikan_jawaban(): void
     {
         Http::fake([
@@ -53,7 +55,7 @@ class ChatbotServiceTest extends TestCase
         $this->assertStringContainsString('Sinu', $result['message']);
     }
 
-    /** @test */
+    #[Test]
     public function groq_gagal_lalu_gemini_sukses(): void
     {
         Http::fake([
@@ -81,7 +83,7 @@ class ChatbotServiceTest extends TestCase
         $this->assertStringContainsString('Sinemu', $result['message']);
     }
 
-    /** @test */
+    #[Test]
     public function semua_provider_gagal_mengembalikan_pesan_fallback(): void
     {
         Http::fake([
@@ -97,7 +99,7 @@ class ChatbotServiceTest extends TestCase
         $this->assertStringContainsString('gangguan', $result['message']);
     }
 
-    /** @test */
+    #[Test]
     public function api_key_tidak_tercatat_di_log(): void
     {
         Http::fake([
@@ -108,8 +110,8 @@ class ChatbotServiceTest extends TestCase
 
         $logMessages = [];
 
-        Log::listen(function ($level, $message, $context) use (&$logMessages) {
-            $logMessages[] = $message.' '.json_encode($context, JSON_UNESCAPED_UNICODE);
+        Log::listen(function (MessageLogged $event) use (&$logMessages) {
+            $logMessages[] = $event->message.' '.json_encode($event->context, JSON_UNESCAPED_UNICODE);
         });
 
         $service = new ChatbotService();

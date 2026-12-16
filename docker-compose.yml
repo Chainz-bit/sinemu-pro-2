@@ -11,6 +11,7 @@ services:
       - db
     volumes:
       - storage_data:/var/www/html/storage/app/public
+      - storage_private:/var/www/html/storage/app/private
     networks:
       - app-network
 
@@ -29,6 +30,7 @@ services:
 volumes:
   db_data:
   storage_data:
+  storage_private:
 
 networks:
   app-network:
