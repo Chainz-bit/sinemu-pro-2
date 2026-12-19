@@ -803,35 +803,34 @@
                     <p class="footer-copy mb-4">Sistem Informasi Penemuan &amp; Pengambilan Barang Milik Umum. Berkomitmen
                         membantu masyarakat dengan menjunjung tinggi integritas dan keterbukaan informasi.</p>
                     <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></a>
-                        <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                        <a href="https://wa.me/6285174386642?text=Halo%20Sinemu%20Support%20Indramayu%2C%20saya%20ingin%20bertanya%20terkait%20layanan%20SiNemu." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SiNemu"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#lokasi" aria-label="Lokasi SiNemu"><i class="fa-solid fa-location-dot"></i></a>
+                        <a href="#kontak" aria-label="Kontak SiNemu"><i class="fa-regular fa-envelope"></i></a>
                     </div>
                 </div>
                 <div class="footer-links-wrap">
                     <div>
                         <div class="footer-head">PLATFORM</div>
-                        <a href="#" class="footer-link">Tentang Kami</a>
-                        <a href="#" class="footer-link">Cara Kerja</a>
-                        <a href="#" class="footer-link">Statistik Layanan</a>
-                        <a href="#" class="footer-link">Blog &amp; Berita</a>
+                        <a href="#hero" class="footer-link">Pencarian Barang</a>
+                        <a href="#hilang-temuan" class="footer-link">Hilang &amp; Temuan</a>
+                        <a href="#klaim" class="footer-link">Cara Kerja &amp; Klaim</a>
+                        <a href="#lokasi" class="footer-link">Lokasi Pengambilan</a>
                     </div>
                     <div>
                         <div class="footer-head">BANTUAN</div>
-                        <a href="#" class="footer-link">Pusat Bantuan</a>
-                        <a href="#" class="footer-link">Ketentuan Layanan</a>
-                        <a href="#" class="footer-link">Kebijakan Privasi</a>
-                        <a href="#" class="footer-link">FAQ</a>
+                        <a href="#kontak" class="footer-link">Hubungi Kami</a>
+                        <a href="https://wa.me/6285174386642?text=Halo%20Sinemu%20Support%20Indramayu%2C%20saya%20butuh%20bantuan." target="_blank" rel="noopener noreferrer" class="footer-link">Bantuan WhatsApp</a>
+                        <a href="{{ route('login') }}" class="footer-link">Masuk Pencari Barang</a>
+                        <a href="{{ manager_route('login') }}" class="footer-link">Portal {{ $managerRoleLabel }}</a>
                     </div>
                     <div>
                         <div class="footer-head">KONTAK</div>
-                        <p class="footer-link footer-contact mb-2">Gedung Teknologi Informasi Lt. 3<br>Jl. Jenderal Sudirman
-                            No. 88</p>
-                        <p class="footer-link footer-contact mb-0">support@sinemu.id</p>
+                        <p class="footer-link footer-contact mb-2">Sinemu Center Indramayu<br>Jl. Jenderal Sudirman No. 88, Indramayu</p>
+                        <a href="https://wa.me/6285174386642" target="_blank" rel="noopener noreferrer" class="footer-link footer-contact mb-0">WhatsApp: 0851-7438-6642</a>
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">&copy; {{ date('Y') }} SINEMU INDONESIA Ã‚Â· BUILD FOR COMMUNITY</div>
+            <div class="footer-bottom">&copy; {{ date('Y') }} SINEMU INDONESIA &middot; BUILT FOR COMMUNITY</div>
         </div>
     </footer>
     {{-- Footer End --}}

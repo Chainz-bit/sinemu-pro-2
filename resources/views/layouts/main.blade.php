@@ -8,7 +8,7 @@
         $seoDescription = $metaDescription ?? 'SiNemu adalah platform layanan laporan barang hilang dan barang temuan di Indramayu. Laporkan kehilangan, cari barang temuan, dan ajukan klaim kepemilikan dengan mudah dan aman.';
         $seoCanonical = $canonicalUrl ?? url()->current();
         $seoOgType = $ogType ?? 'website';
-        $seoOgImage = $ogImage ?? asset('img/logo.png');
+        $seoOgImage = $ogImage ?? asset('img/og-image.png');
         $seoRobots = $metaRobots ?? 'index, follow';
     @endphp
     <title>{{ $seoTitle }}</title>
@@ -43,8 +43,10 @@
             }
         })();
     </script>
-    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('img/logo.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('img/favicon-48.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('img/favicon-192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('img/apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">

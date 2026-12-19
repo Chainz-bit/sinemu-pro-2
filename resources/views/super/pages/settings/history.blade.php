@@ -78,7 +78,7 @@
                                 <span class="settings-log-type">{{ $statusLabel }}</span>
                             </div>
                             <p>
-                                {{ $history->instansi ?: 'Instansi belum diisi' }} Ã‚Â·
+                                {{ $history->instansi ?: 'Instansi belum diisi' }} &middot;
                                 {{ $history->email }}
                             </p>
                             <small>

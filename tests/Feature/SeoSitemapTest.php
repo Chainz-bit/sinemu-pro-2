@@ -179,6 +179,57 @@ class SeoSitemapTest extends TestCase
         $this->assertNotContains(route('home.lost-detail', $submittedLost->id), $locs);
     }
 
+    public function test_square_favicon_and_og_image_assets_exist_with_expected_dimensions(): void
+    {
+        $expectedImages = [
+            'img/favicon-192.png' => [192, 192],
+            'img/favicon-48.png' => [48, 48],
+            'img/apple-touch-icon.png' => [180, 180],
+            'img/og-image.png' => [1200, 630],
+        ];
+
+        foreach ($expectedImages as $relativePath => [$expectedWidth, $expectedHeight]) {
+            $fullPath = public_path($relativePath);
+            $this->assertFileExists($fullPath);
+            $size = getimagesize($fullPath);
+            $this->assertIsArray($size);
+            $this->assertSame($expectedWidth, $size[0], "Unexpected width for {$relativePath}");
+            $this->assertSame($expectedHeight, $size[1], "Unexpected height for {$relativePath}");
+        }
+
+        $faviconIco = public_path('favicon.ico');
+        $this->assertFileExists($faviconIco);
+        $this->assertGreaterThan(0, filesize($faviconIco));
+    }
+
+    public function test_homepage_uses_square_favicons_og_image_and_clean_footer(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('favicon-192.png', false);
+        $response->assertSee('favicon-48.png', false);
+        $response->assertSee('apple-touch-icon.png', false);
+        $response->assertSee('og-image.png', false);
+        $response->assertSee('BUILT FOR COMMUNITY', false);
+        $response->assertDontSee('Ã‚Â·', false);
+
+        $content = (string) $response->getContent();
+        $this->assertSame(1, preg_match('/<footer\b.*?<\/footer>/s', $content, $matches));
+        $this->assertStringNotContainsString('href="#"', $matches[0]);
+    }
+
+    public function test_custom_cute_404_page_is_rendered_for_missing_routes(): void
+    {
+        $response = $this->get('/halaman-tidak-ditemukan-test-404');
+
+        $response->assertNotFound();
+        $response->assertSee('Waduh! Halamannya Ikut Hilang Nih', false);
+        $response->assertSee('chatbot-icon.png', false);
+        $response->assertSee('Kembali ke Beranda', false);
+        $response->assertSee('noindex, nofollow', false);
+    }
+
     private function createUser(): User
     {
         $user = User::query()->create([
