@@ -1,2 +1,15 @@
 User-agent: *
-Disallow:
+Disallow: /pengelola-barang
+Disallow: /admin
+Disallow: /super
+Disallow: /user
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /api
+Disallow: /klaim
+
+Sitemap: https://sinemu.my.id/sitemap.xml

@@ -1,4 +1,19 @@
 @extends('layouts.main')
+@php
+    $title = 'SiNemu — Layanan Barang Hilang & Temuan Indramayu';
+    $homeStructuredData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => 'SiNemu',
+        'alternateName' => 'Sinemu Indramayu',
+        'url' => route('home'),
+        'description' => 'Platform layanan laporan barang hilang dan barang temuan di Indramayu.',
+        'inLanguage' => 'id-ID',
+    ];
+@endphp
+@push('meta')
+    <script type="application/ld+json">@json($homeStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)</script>
+@endpush
 @section('content')
     @php
         /** @var \Illuminate\Support\ViewErrorBag $errors */

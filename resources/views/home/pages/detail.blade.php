@@ -2,7 +2,17 @@
 
 @php
     $managerRoleLabelLower = \App\Support\RoleLabels::managerLower();
-    $title = $pageTitle ?? 'Detail Laporan - SiNemu';
+    $typeText = ($detail->type ?? '') === 'hilang' ? 'Barang Hilang' : 'Barang Temuan';
+    $title = trim((string) ($detail->title ?? '')) !== ''
+        ? ($detail->title.' — '.$typeText.' | SiNemu')
+        : ($pageTitle ?? 'Detail Laporan - SiNemu');
+    $locationText = trim((string) ($detail->location ?? 'Indramayu'));
+    $rawDescription = trim((string) ($detail->description ?? ''));
+    $metaDescription = \Illuminate\Support\Str::limit("Laporan {$typeText}: {$detail->title} di {$locationText}. {$rawDescription}", 155);
+    $ogType = 'article';
+    $ogImage = (!empty($detail->image_url) && !str_ends_with(strtolower((string) $detail->image_url), '.svg'))
+        ? $detail->image_url
+        : asset('img/logo.png');
 @endphp
 
 @section('content')
