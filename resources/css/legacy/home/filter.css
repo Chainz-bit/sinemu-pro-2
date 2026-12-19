@@ -98,7 +98,7 @@
 }
 
 #filterForm {
-    max-height: 420px;
+    max-height: 900px;
     opacity: 1;
     overflow: visible;
     transition: max-height 0.26s ease, opacity 0.2s ease, margin-top 0.2s ease;

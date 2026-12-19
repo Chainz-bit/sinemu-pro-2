@@ -483,17 +483,18 @@
 @media (max-width: 480px) {
     .chatbot-window {
         width: calc(100vw - 16px);
-        height: calc(100vh - 120px);
-        bottom: 88px;
+        height: calc(100dvh - 110px);
+        max-height: 540px;
+        bottom: 78px;
         right: 8px;
         border-radius: 16px;
     }
 
     .chatbot-toggle {
-        width: 56px;
-        height: 56px;
-        bottom: 16px;
-        right: 16px;
+        width: 50px;
+        height: 50px;
+        bottom: 14px;
+        right: 14px;
     }
 }
 

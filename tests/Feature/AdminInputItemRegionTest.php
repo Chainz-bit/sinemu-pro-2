@@ -4,12 +4,15 @@ namespace Tests\Feature;
 
 use App\Models\Admin;
 use App\Models\Barang;
+use App\Models\Kategori;
 use App\Models\LaporanBarangHilang;
 use App\Models\SuperAdmin;
 use App\Models\Wilayah;
 use App\Support\WorkflowStatus;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminInputItemRegionTest extends TestCase
@@ -103,6 +106,35 @@ class AdminInputItemRegionTest extends TestCase
 
         $this->assertSame(1, LaporanBarangHilang::query()->where('region_id', $admin->region_id)->count());
         $this->assertSame(1, Barang::query()->where('region_id', $admin->region_id)->count());
+    }
+
+    public function test_admin_with_region_can_create_lost_input_item_with_photo_and_category(): void
+    {
+        Storage::fake('public');
+
+        $admin = $this->createAdmin($this->createRegion('Wilayah Upload Hilang'));
+        $kategori = Kategori::query()->create(['nama_kategori' => 'Elektronik']);
+        $pngBytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', true);
+        $photo = UploadedFile::fake()->createWithContent('kacamata.png', (string) $pngBytes);
+
+        $payload = array_merge($this->lostPayload(), [
+            'kategori_id' => $kategori->id,
+            'foto_barang' => $photo,
+        ]);
+
+        $this->actingAs($admin, 'admin')
+            ->post(route('admin.input-items.store'), $payload)
+            ->assertRedirect()
+            ->assertSessionHas('status', 'Laporan barang hilang berhasil ditambahkan.');
+
+        $report = LaporanBarangHilang::query()
+            ->where('nama_barang', 'Kamera Input Hilang')
+            ->firstOrFail();
+
+        $this->assertSame((int) $kategori->id, (int) $report->kategori_id);
+        $this->assertSame('Elektronik', $report->kategori_barang);
+        $this->assertNotNull($report->foto_barang);
+        Storage::disk('public')->assertExists($report->foto_barang);
     }
 
     /**

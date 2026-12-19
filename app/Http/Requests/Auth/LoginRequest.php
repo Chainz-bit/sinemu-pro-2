@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Rules\ValidTurnstile;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -38,6 +39,7 @@ class LoginRequest extends FormRequest
         return [
             'login' => ['required', 'string'],
             'password' => ['required', 'string'],
+            ...ValidTurnstile::rules($this->ip()),
         ];
     }
 
@@ -48,6 +50,7 @@ class LoginRequest extends FormRequest
             'login.string' => 'Email atau username harus berupa teks.',
             'password.required' => 'Kata sandi wajib diisi.',
             'password.string' => 'Kata sandi harus berupa teks.',
+            ...ValidTurnstile::messages(),
         ];
     }
 

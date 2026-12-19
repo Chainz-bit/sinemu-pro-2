@@ -40,9 +40,40 @@ class FoundItemExportService
             return null;
         }
 
-        $absolutePath = Storage::disk('public')->path($photoPath);
-        $mimeType = mime_content_type($absolutePath) ?: 'image/jpeg';
+        try {
+            $absolutePath = Storage::disk('public')->path($photoPath);
+            $mimeType = @mime_content_type($absolutePath) ?: 'image/jpeg';
 
-        return 'data:'.$mimeType.';base64,'.base64_encode((string) file_get_contents($absolutePath));
+            if ($mimeType === 'image/webp') {
+                if (! function_exists('imagecreatefromwebp') || ! function_exists('imagepng')) {
+                    return null;
+                }
+
+                $img = @imagecreatefromwebp($absolutePath);
+                if (! $img) {
+                    return null;
+                }
+
+                ob_start();
+                imagepng($img);
+                $pngBytes = ob_get_clean();
+                imagedestroy($img);
+
+                if (! is_string($pngBytes) || $pngBytes === '') {
+                    return null;
+                }
+
+                return 'data:image/png;base64,'.base64_encode($pngBytes);
+            }
+
+            $rawBytes = @file_get_contents($absolutePath);
+            if ($rawBytes === false || $rawBytes === '') {
+                return null;
+            }
+
+            return 'data:'.$mimeType.';base64,'.base64_encode($rawBytes);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }

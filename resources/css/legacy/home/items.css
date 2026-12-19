@@ -74,8 +74,11 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none; /* Firefox */
     gap: 1rem;
+    padding-inline: 2px;
     padding-bottom: 6px;
     user-select: auto;
 }
@@ -92,6 +95,7 @@
 
 .carousel-item {
     flex: 0 0 clamp(220px, 28vw, 320px);
+    scroll-snap-align: start;
     display: block;
     float: none;
     max-width: 360px;
@@ -383,8 +387,8 @@
 
 @media (max-width: 575.98px) {
     .carousel-item {
-        flex-basis: 100%;
-        max-width: none;
+        flex: 0 0 min(296px, 84%);
+        max-width: 84%;
     }
 
     .empty-state {

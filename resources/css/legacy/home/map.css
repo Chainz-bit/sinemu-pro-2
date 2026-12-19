@@ -92,6 +92,13 @@
     background: transparent;
 }
 
+.home-user-marker {
+    width: 28px !important;
+    height: 28px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
 .home-location-marker__pin {
     position: relative;
     width: 44px;
@@ -622,6 +629,43 @@
 }
 
 @media (max-width: 575.98px) {
+    .lokasi-map-frame .leaflet-popup-content {
+        min-width: 0;
+        max-width: 200px;
+        margin: 8px 10px;
+    }
+
+    .lokasi-map-footer {
+        padding: 7px 10px;
+        font-size: 0.7rem;
+        gap: 4px 8px;
+    }
+
+    .lokasi-info-panel {
+        padding: 0.9rem;
+    }
+
+    .lokasi-action-btn {
+        font-size: clamp(0.84rem, 3.3vw, 0.94rem);
+        min-height: 42px;
+        padding: 0.56rem 0.85rem;
+    }
+
+    .lokasi-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+
+    .lokasi-actions .mt-2 {
+        margin-top: 0 !important;
+    }
+
+    .lokasi-action-light,
+    .lokasi-action-support {
+        grid-column: 1 / -1;
+    }
+
     .lokasi-list {
         min-height: 244px;
     }

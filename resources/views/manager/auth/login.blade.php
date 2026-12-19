@@ -73,6 +73,8 @@
                         <span>Ingat saya untuk 30 hari</span>
                     </label>
 
+                    <x-turnstile />
+
                     <button class="btn-submit" type="submit">Masuk</button>
                 </form>
 

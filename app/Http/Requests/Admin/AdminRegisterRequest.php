@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Rules\ValidTurnstile;
 use App\Support\IndramayuDistricts;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -31,6 +32,7 @@ class AdminRegisterRequest extends FormRequest
             'pickup_lat' => ['nullable', 'required_with:pickup_lng', 'numeric', 'between:-90,90'],
             'pickup_lng' => ['nullable', 'required_with:pickup_lat', 'numeric', 'between:-180,180'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            ...ValidTurnstile::rules($this->ip()),
         ];
     }
 
@@ -49,6 +51,7 @@ class AdminRegisterRequest extends FormRequest
             'pickup_lng.required_with' => 'Latitude dan longitude harus diisi bersama.',
             'pickup_lat.between' => 'Latitude harus berada antara -90 sampai 90.',
             'pickup_lng.between' => 'Longitude harus berada antara -180 sampai 180.',
+            ...ValidTurnstile::messages(),
         ];
     }
 

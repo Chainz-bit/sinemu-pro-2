@@ -11,6 +11,8 @@
                 <label for="email" style="display:block;margin-bottom:.45rem;font-weight:600;">Email</label>
                 <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
                     style="width:100%;height:44px;border:1px solid #d1d5db;border-radius:10px;padding:0 .85rem;margin-bottom:1rem;">
+                <x-turnstile />
+
                 <button type="submit" style="width:100%;height:44px;border:0;border-radius:10px;background:#5a3ff6;color:#fff;font-weight:700;">
                     Kirim Link Reset
                 </button>

@@ -34,10 +34,15 @@ class InputItemService
         }
 
         $keterangan = trim((string) ($validated['deskripsi'] ?? ''));
+        $kategori = ! empty($validated['kategori_id'])
+            ? Kategori::query()->find((int) $validated['kategori_id'])
+            : null;
         $fotoPath = $photo ? $this->imageUploader->upload($photo, 'barang-hilang/'.now()->format('Y/m')) : null;
 
         $payload = [
             'user_id' => (int) $user->id,
+            'kategori_id' => $kategori?->id,
+            'kategori_barang' => $kategori?->nama_kategori,
             'nama_barang' => $validated['nama_barang'],
             'lokasi_hilang' => $validated['lokasi'],
             'tanggal_hilang' => $reportDate,

@@ -12,12 +12,15 @@ RUN apk add --no-cache \
     git \
     supervisor \
     libpng-dev \
+    libjpeg-turbo-dev \
+    libwebp-dev \
     libzip-dev \
     oniguruma-dev \
     libxml2-dev
 
-# Install ekstensi PHP
-RUN docker-php-ext-install \
+# Install ekstensi PHP (termasuk dukungan JPEG & WEBP untuk GD)
+RUN docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install \
     pdo_mysql \
     mbstring \
     exif \
@@ -26,6 +29,9 @@ RUN docker-php-ext-install \
     gd \
     opcache \
     zip
+
+# Batas upload PHP untuk foto laporan (maks 10MB)
+RUN printf "upload_max_filesize=10M\npost_max_size=12M\n" > /usr/local/etc/php/conf.d/uploads.ini
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

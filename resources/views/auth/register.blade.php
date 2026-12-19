@@ -116,6 +116,8 @@
                         @enderror
                     </div>
 
+                    <x-turnstile />
+
                     <button class="btn-submit" type="submit" data-register-submit data-loading-label="Mendaftarkan...">Daftar Sekarang</button>
                 </form>
 
