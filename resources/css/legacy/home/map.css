@@ -335,13 +335,21 @@
 
 .lokasi-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 14px;
-    overflow: visible;
+    overflow-x: auto;
+    overflow-y: hidden;
     scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     min-height: 214px;
-    padding: 3px 3px 10px;
+    padding: 4px 4px 12px;
     user-select: auto;
+}
+
+.lokasi-list::-webkit-scrollbar {
+    display: none;
 }
 
 .lokasi-list.is-single {
@@ -352,7 +360,8 @@
 
 .lokasi-item {
     position: relative;
-    flex: 1 1 clamp(320px, 31vw, 410px);
+    flex: 0 0 clamp(300px, 31vw, 390px);
+    scroll-snap-align: start;
     max-width: 430px;
     border: 1px solid rgba(226, 232, 240, 0.95);
     border-radius: 18px;
@@ -671,8 +680,9 @@
     }
 
     .lokasi-item {
-        flex-basis: calc(100vw - 42px);
-        min-height: 232px;
+        flex: 0 0 min(300px, 84%);
+        max-width: 84%;
+        min-height: 214px;
     }
 
     .lokasi-item-top {
@@ -705,12 +715,14 @@
     }
 
     .lokasi-item {
-        flex-basis: min(31vw, 420px);
+        flex: 0 0 calc((100% - 28px) / 3);
+        max-width: none;
     }
 }
 
 @media (min-width: 1480px) {
     .lokasi-item {
-        flex-basis: min(27vw, 410px);
+        flex: 0 0 calc((100% - 28px) / 3);
+        max-width: none;
     }
 }

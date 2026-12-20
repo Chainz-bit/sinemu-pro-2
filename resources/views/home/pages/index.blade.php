@@ -501,7 +501,7 @@
                         <div id="pickupMap" class="lokasi-map-frame" aria-label="Peta lokasi pengambilan Sinemu Indramayu">
                         </div>
                         <div class="lokasi-map-footer">
-                            <span>Peta statis. Gunakan tombol Maps atau Rute untuk navigasi.</span>
+                            <span>Geser peta untuk menjelajah. Klik daftar lokasi untuk berpindah titik.</span>
                             <span>&copy; Sinemu Indramayu</span>
                         </div>
                     </div>

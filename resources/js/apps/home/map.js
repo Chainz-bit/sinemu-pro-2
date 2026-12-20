@@ -163,13 +163,12 @@ export function initMap() {
 
     const map = window.L.map(mapElement, {
         zoomControl: true,
-        dragging: false,
+        dragging: true,
         scrollWheelZoom: false,
-        touchZoom: false,
-        doubleClickZoom: false,
-        boxZoom: false,
-        keyboard: false,
-        tap: false
+        touchZoom: true,
+        doubleClickZoom: true,
+        boxZoom: true,
+        keyboard: true
     }).setView([-6.3265, 108.3205], 12);
     const pickupMarkerIcon = createPickupMarkerIcon(window.L);
 
@@ -221,8 +220,7 @@ export function initMap() {
     let userCoords = null;
     let userMarker = null;
     let userRadius = null;
-    const markerById = new Map();
-    const locationById = new Map();
+    let activeMarker = null;
 
     function setCarouselControlsVisible(isVisible) {
         [carouselPrevButton, carouselNextButton].forEach(function (button) {
@@ -298,18 +296,28 @@ export function initMap() {
     }
 
     function focusOnLocation(location, zoom, shouldOpenPopup = true) {
+        if (activeMarker) {
+            map.removeLayer(activeMarker);
+            activeMarker = null;
+        }
+
         if (!hasValidCoordinates(location)) {
             return;
         }
 
-        map.setView([location.lat, location.lng], zoom || 14, {
-            animate: true,
-            duration: 0.4
+        map.setView([location.lat, location.lng], zoom || 14, { animate: false });
+
+        activeMarker = window.L.marker([location.lat, location.lng], {
+            icon: pickupMarkerIcon
+        }).addTo(map);
+        activeMarker.bindPopup(buildPopupHtml(location), {
+            autoPan: true,
+            autoPanPaddingTopLeft: [24, 24],
+            autoPanPaddingBottomRight: [24, 24]
         });
 
-        const marker = markerById.get(location.id);
-        if (marker && shouldOpenPopup) {
-            marker.openPopup();
+        if (shouldOpenPopup) {
+            activeMarker.openPopup();
         }
     }
 
@@ -392,14 +400,14 @@ export function initMap() {
     }
 
     function refreshMarkerPopups() {
-        markerById.forEach(function (marker, locationId) {
-            const location = locationById.get(locationId);
-            if (!location) {
-                return;
-            }
+        if (!activeMarker) {
+            return;
+        }
 
-            marker.setPopupContent(buildPopupHtml(location));
-        });
+        const currentLocation = getSelectedLocation();
+        if (currentLocation) {
+            activeMarker.setPopupContent(buildPopupHtml(currentLocation));
+        }
     }
 
     function getCarouselStep() {
@@ -451,6 +459,8 @@ export function initMap() {
                     map.removeLayer(userRadius);
                 }
 
+                map.setView([userCoords.lat, userCoords.lng], 13, { animate: false });
+
                 userMarker = window.L.marker([userCoords.lat, userCoords.lng], {
                     icon: createUserMarkerIcon(window.L)
                 }).addTo(map);
@@ -466,7 +476,6 @@ export function initMap() {
                 renderLocationList();
                 refreshMarkerPopups();
                 updateSelectedInfo();
-                map.setView([userCoords.lat, userCoords.lng], 13, { animate: true, duration: 0.35 });
 
                 setLocateButtonState(true, false);
             },
@@ -482,31 +491,10 @@ export function initMap() {
         );
     }
 
-    async function initMarkers() {
-        for (const location of locations) {
-            if (!hasValidCoordinates(location)) {
-                continue;
-            }
-
-            const marker = window.L.marker([location.lat, location.lng], {
-                icon: pickupMarkerIcon
-            }).addTo(map);
-            marker.bindPopup(buildPopupHtml(location));
-
-            marker.on('click', function () {
-                selectedLocationId = location.id;
-                updateSelectedInfo();
-                renderLocationList();
-                scrollSelectedCardIntoView();
-            });
-
-            markerById.set(location.id, marker);
-            locationById.set(location.id, location);
-        }
-
-        const locationWithCoords = getSelectedLocation();
-        if (hasValidCoordinates(locationWithCoords)) {
-            focusOnLocation(locationWithCoords, 12, window.innerWidth >= 768);
+    function initMarkers() {
+        const initialLocation = getSelectedLocation();
+        if (hasValidCoordinates(initialLocation)) {
+            focusOnLocation(initialLocation, 13, window.innerWidth >= 768);
         }
     }
 
@@ -536,9 +524,7 @@ export function initMap() {
         renderLocationList();
         scrollSelectedCardIntoView();
 
-        if (hasValidCoordinates(location)) {
-            focusOnLocation(location, 14);
-        }
+        focusOnLocation(location, 14, true);
     });
 
     if (carouselPrevButton) {
@@ -574,7 +560,7 @@ export function initMap() {
     updateSelectedInfo();
     setLocateButtonState(false, false);
 
-    void initMarkers();
+    initMarkers();
 
     setTimeout(function () {
         map.invalidateSize();
